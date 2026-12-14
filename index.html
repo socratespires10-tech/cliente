@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biscoitos Marcolino Moura - Painel Fácil</title>
+<style>
+  :root {
+    --bg: #F3EFEA;
+    --card: #FCFBF9;
+    --input-bg: #F7F4EF;
+    --ink: #3B3028;
+    --muted: #786B61;
+    --accent: #B85D32;
+    --accent-soft: #F6E6DD;
+    --green: #2E6F40;
+    --green-soft: #E6F2E9;
+    --alert: #B83A2D;
+    --alert-soft: #FBEAE8;
+    --line: #E2D9CE;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+    max-width: 780px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    font-size: 17px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-size: 1.65rem;
+    margin: 0 0 6px;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+  .sub {
+    color: var(--muted);
+    font-size: 0.95rem;
+    background: var(--card);
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  @media (min-width: 600px) {
+    .tabs { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 14px 10px;
+    border: 2px solid var(--line);
+    background: var(--card);
+    border-radius: 16px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--muted);
+    transition: all 0.2s ease;
+  }
+  .tab .icon { font-size: 1.5rem; }
+  .tab:hover { border-color: var(--accent); color: var(--ink); }
+  .tab.active {
+    background: var(--accent);
+    color: #FFFDFB;
+    border-color: var(--accent);
+    box-shadow: 0 4px 12px rgba(184, 93, 50, 0.2);
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(59, 48, 40, 0.03);
+  }
+
+  .step-badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .desc {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: 0 0 18px;
+  }
+
+  .row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 140px;
+  }
+  .field label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--ink);
+  }
+  .field small {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  input, select {
+    padding: 12px 14px;
+    border: 2px solid var(--line);
+    background: var(--input-bg);
+    color: var(--ink);
+    border-radius: 12px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    width: 100%;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: #FFF;
+  }
+
+  .ing-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .ing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .ing-title {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--accent);
+  }
+  .ing-tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--green);
+    background: var(--green-soft);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  button.btn-add {
+    width: 100%;
+    padding: 14px;
+    border: 2px dashed var(--accent);
+    border-radius: 14px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  button.btn-add:hover { background: var(--accent); color: #fff; }
+
+  button.btn-del {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  button.btn-del:hover { background: var(--alert-soft); color: var(--alert); border-color: var(--alert); }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  @media (min-width: 550px) {
+    .result-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .res-card {
+    background: var(--bg);
+    padding: 16px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+  }
+  .res-card span {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .res-card b {
+    display: block;
+    font-size: 1.45rem;
+    color: var(--ink);
+    margin-top: 4px;
+  }
+
+  .res-card.highlight {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+  .res-card.highlight b { color: var(--accent); }
+
+  .res-card.profit {
+    background: var(--green-soft);
+    border-color: var(--green);
+  }
+  .res-card.profit b { color: var(--green); }
+
+  .alert-box {
+    background: var(--alert-soft);
+    color: var(--alert);
+    border: 1px solid var(--alert);
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    margin-top: 14px;
+    display: none;
+  }
+
+  .selo {
+    display: inline-block;
+    border: 2px solid #222;
+    background: #222;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    margin: 6px 6px 6px 0;
+  }
+
+  .alerg-box {
+    background: var(--accent-soft);
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 800;
+    margin-top: 12px;
+    color: var(--ink);
+  }
+
+  /* Tabela nutricional gerada */
+  .nutri-wrap {
+    margin-top: 18px;
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    background: #FFFDFB;
+    overflow: hidden;
+  }
+  .nutri-wrap { position: relative; }
+  .nutri-wrap::after {
+    content: "BISCOITOS MARCOLINO MOURA";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-30deg);
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: rgba(184, 93, 50, 0.07);
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 1;
+  }
+  .nutri-top {
+    padding: 12px 14px;
+    border-bottom: 2px solid var(--ink);
+    background: var(--input-bg);
+  }
+  .nutri-top strong {
+    display: block;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+  }
+  .nutri-top span {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  table.nutri-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  table.nutri-table th,
+  table.nutri-table td {
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+  table.nutri-table th {
+    background: var(--bg);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  table.nutri-table td:last-child,
+  table.nutri-table th:last-child {
+    text-align: right;
+  }
+  table.nutri-table tr.sub-row td:first-child {
+    padding-left: 28px;
+    color: var(--muted);
+  }
+  table.nutri-table tr.main-row td {
+    font-weight: 700;
+  }
+
+  .sugg {
+    position: absolute;
+    left: 0; right: 0; top: 100%;
+    z-index: 30;
+    background: #FFF;
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+    max-height: 240px;
+    overflow-y: auto;
+    box-shadow: 0 6px 18px rgba(59, 48, 40, 0.15);
+    margin-top: 4px;
+  }
+  .sugg div {
+    padding: 11px 14px;
+    cursor: pointer;
+    font-weight: 600;
+    border-bottom: 1px solid var(--line);
+  }
+  .sugg div:last-child { border-bottom: none; }
+  .sugg div:hover, .sugg div.ativo { background: var(--accent-soft); color: var(--accent); }
+  .sugg small { display: block; font-weight: 400; color: var(--muted); font-size: 0.8rem; }
+
+  .note {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 14px;
+    line-height: 1.4;
+  }
+  /* ---------- AJUSTE PARA QUALQUER TELA ---------- */
+  html { -webkit-text-size-adjust: 100%; }
+  body { width: 100%; overflow-x: hidden; }
+  *, *::before, *::after { min-width: 0; }
+  .card { max-width: 100%; }
+  .row { flex-wrap: wrap; }
+  .field { min-width: 0; flex: 1 1 140px; }
+  input, select { max-width: 100%; }
+  .ing-header { flex-wrap: wrap; gap: 8px; }
+  .ing-box .row { flex-wrap: wrap; }
+  .ing-box .field { flex: 1 1 140px; }
+  .res-card b { word-break: break-word; }
+  .nutri-wrap { max-width: 100%; }
+  table.nutri-table { display: block; overflow-x: auto; }
+  .sugg { max-width: 100%; }
+
+  @media (max-width: 600px) {
+    body { font-size: 16px; padding: 12px 10px 36px; }
+    h1 { font-size: 1.3rem; }
+    .card { padding: 16px 14px; border-radius: 16px; }
+    h2 { font-size: 1.1rem; }
+    .tabs { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .tab { padding: 10px 6px; font-size: 0.85rem; }
+    .tab .icon { font-size: 1.25rem; }
+    .field { flex: 1 1 100%; }
+    .result-grid { grid-template-columns: 1fr !important; }
+    .res-card b { font-size: 1.25rem; }
+    .btn-add { font-size: 0.95rem; }
+    table.nutri-table td, table.nutri-table th { padding: 7px 8px; font-size: 0.9rem; }
+    .nutri-wrap::after { font-size: 0.95rem; letter-spacing: 1px; }
+    #conv .row .field { flex: 1 1 100%; max-width: 100% !important; }
+  }
+
+  @media (max-width: 360px) {
+    .tabs { grid-template-columns: 1fr; }
+    .tab { flex-direction: row; justify-content: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Biscoitos Marcolino Moura</h1>
+</header>
+
+<!-- MENU PRINCIPAL -->
+<div class="tabs">
+  <button class="tab active" data-t="receita">
+    <span class="icon">💰</span>
+    <span>Receita e Preço</span>
+  </button>
+  <button class="tab" data-t="ferm">
+    <span class="icon">⏱️</span>
+    <span>Fermentação</span>
+  </button>
+  <button class="tab" data-t="conv">
+    <span class="icon">⚖️</span>
+    <span>Medidas</span>
+  </button>
+  <button class="tab" data-t="selos">
+    <span class="icon">🏷️</span>
+    <span>Selos e Rótulo</span>
+  </button>
+</div>
+
+<!-- ABA 1: RECEITA E PREÇO -->
+<div id="receita" class="panel active">
+  <div class="card">
+    <span class="step-badge">Passo 1</span>
+    <h2>Sobre a sua receita</h2>
+
+    <div class="row">
+      <div class="field">
+        <label>Nome da receita</label>
+        <input id="rNome" value="Sua receita" placeholder="Ex: Biscoito de Nata" oninput="gerarTabelaNutricional()">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Quantos biscoitos a receita rende e vai fazer?</label>
+        <input type="number" id="rRend" value="20" min="1">
+        <small>Um só número: rendimento e quantidade do pedido</small>
+      </div>
+      <div class="field">
+        <label>Seu lucro (%)</label>
+        <input type="number" id="rMarkup" value="40" min="0" max="90">
+        <small>Ex: 40% de margem</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="step-badge">Passo 2</span>
+    <h2>Ingredientes usados</h2>
+    <p class="desc">Escolha ou digite o ingrediente, quanto usou e quanto pagou. Ele também alimenta a tabela nutricional!</p>
+
+    <datalist id="listaIngredientes"></datalist>
+    <div id="ingredientes"></div>
+
+    <button class="btn-add" onclick="addIng()">+ Adicionar outro ingrediente</button>
+  </div>
+
+  <div class="card">
+    <span class="step-badge">Passo 3</span>
+    <h2>Resultado pronto!</h2>
+
+    <div class="result-grid">
+      <div class="res-card">
+        <span>Custo dos ingredientes</span>
+        <b id="rCusto">R$ 0,00</b>
+      </div>
+      <div class="res-card">
+        <span>Custo de 1 biscoito</span>
+        <b id="rUnit">R$ 0,00</b>
+      </div>
+      <div class="res-card highlight">
+        <span>🏷️ Preço de venda (1 unidade)</span>
+        <b id="rPreco">R$ 0,00</b>
+      </div>
+      <div class="res-card highlight">
+        <span>🛒 Preço total do pedido</span>
+        <b id="rTotal">R$ 0,00</b>
+      </div>
+      <div class="res-card profit" style="grid-column: 1 / -1;">
+        <span>💵 Seu lucro livre neste pedido</span>
+        <b id="rLucro">R$ 0,00</b>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABA 2: FERMENTAÇÃO -->
+<div id="ferm" class="panel">
+  <div class="card">
+    <span class="step-badge">Descanso da massa</span>
+    <h2>Tempo de fermentação</h2>
+
+    <div class="row">
+      <div class="field">
+        <label>A receita leva fermento biológico?</label>
+        <select id="fUsa" onchange="fermUI()">
+          <option value="nao">Não leva fermento biológico</option>
+          <option value="sim">Sim, leva fermento biológico</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="fermBox" style="display:none; margin-top: 16px;">
+      <div class="row">
+        <div class="field">
+          <label>Como vai sovar?</label>
+          <select id="fModo" onchange="calcFerm()">
+            <option value="manual">Na mão (Manual)</option>
+            <option value="masseira">Na masseira</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Fermento (gramas)</label>
+          <input type="number" id="fFerm" value="12" min="1" oninput="calcFerm()">
+        </div>
+      </div>
+
+      <div class="result-grid" style="margin-top: 18px;">
+        <div class="res-card highlight" style="grid-column: 1 / -1;">
+          <span>⏱️ Tempo estimado de descanso</span>
+          <b id="fTempo">-</b>
+        </div>
+      </div>
+    </div>
+
+    <div id="fSemFerm" class="note">
+      ℹ️ Como esta receita não usa fermento biológico, ela não precisa de tempo de crescimento.
+    </div>
+  </div>
+</div>
+
+<!-- ABA 3: CONVERSOR -->
+<div id="conv" class="panel">
+  <div class="card">
+    <span class="step-badge">Ajuda na cozinha</span>
+    <h2>Transformar medidas em gramas</h2>
+
+    <div class="row">
+      <div class="field" style="max-width: 140px;">
+        <label>Quantidade</label>
+        <input type="number" id="cQtd" value="1" min="0" step="0.5" oninput="conv()">
+      </div>
+      <div class="field">
+        <label>Medida</label>
+        <select id="cDe" onchange="conv()">
+          <option value="xicara">Xícara (chá)</option>
+          <option value="colher_sopa">Colher de sopa</option>
+          <option value="colher_cha">Colher de chá</option>
+          <option value="ml">Mililitros (ml)</option>
+          <option value="oz">Onças (oz)</option>
+          <option value="g">Gramas (g)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Ingrediente</label>
+        <select id="cItem" onchange="conv()">
+          <option value="farinha">Farinha de trigo</option>
+          <option value="acucar">Açúcar</option>
+          <option value="manteiga">Manteiga / Margarina</option>
+          <option value="agua">Água ou Leite</option>
+          <option value="oleo">Óleo</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="res-card highlight" style="margin-top: 16px; text-align: center;">
+      <span>Peso aproximado na balança:</span>
+      <b id="cRes" style="font-size: 1.8rem;">-</b>
+    </div>
+
+    <div class="note">💡 Dica: Para os biscoitos ficarem sempre iguais, o ideal é pesar tudo na balança.</div>
+  </div>
+</div>
+
+<!-- ABA 4: SELOS E RÓTULO -->
+<div id="selos" class="panel">
+  <div class="card">
+    <span class="step-badge">Regras da Anvisa</span>
+    <h2>Selos, alérgenos e tabela nutricional</h2>
+
+    <div class="row">
+      <div class="field">
+        <label>Peso final da receita pronta (g)</label>
+        <input type="number" id="sPesoFinal" value="500" min="1" oninput="gerarTabelaNutricional()">
+      </div>
+    </div>
+
+    <div class="row" style="display:none;">
+      <div class="field">
+        <label>Açúcar adicionado por 100 g (g)</label>
+        <input type="number" id="sAcu" value="0" min="0" step="0.1" oninput="selos()">
+      </div>
+      <div class="field">
+        <label>Gordura saturada por 100 g (g)</label>
+        <input type="number" id="sSat" value="0" min="0" step="0.1" oninput="selos()">
+      </div>
+      <div class="field">
+        <label>Sódio por 100 g (mg)</label>
+        <input type="number" id="sSod" value="0" min="0" step="0.1" oninput="selos()">
+      </div>
+    </div>
+
+    <div style="margin: 16px 0;">
+      <strong>Selos obrigatórios na frente da embalagem:</strong>
+      <div id="selosOut" style="margin-top: 8px;"></div>
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid var(--line); margin: 20px 0;">
+
+    <div style="display:none;">
+    <strong>Alérgenos identificados:</strong>
+    <div style="margin-top: 10px;">
+      <label class="check-item">
+        <input type="checkbox" id="aTrigo" onchange="selos()">
+        <span>Contém farinha de trigo (glúten)</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="aLeite" onchange="selos()">
+        <span>Contém leite, manteiga, nata ou margarina</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="aOvo" onchange="selos()">
+        <span>Contém ovo</span>
+      </label>
+    </div>
+
+    </div>
+    <div id="alergOut" class="alerg-box" style="display:none;"></div>
+
+    <div id="tabelaNutriGerada"></div>
+
+  </div>
+</div>
+
+<script>
+// ---------- BASE DE CONSULTA NUTRICIONAL (POR 100 G) ----------
+// Campos: kcal, carb (g), acucTot (g), acucAdic (g), prot (g), gordTot (g), gordSat (g), fibra (g), sodio (mg), alergenos: [trigo, leite, ovo]
+const TABELA_INGREDIENTES = {
+  "farinha de trigo": { kcal: 352, carb: 80.9, acucTot: 0.6, acucAdic: 0, prot: 9.1, gordTot: 1.4, gordSat: 0.4, fibra: 4.0, sodio: 2.0, al: [1, 0, 0] },
+  "açúcar refinado":   { kcal: 389, carb: 99.8, acucTot: 99.8, acucAdic: 99.8, prot: 0, gordTot: 0, gordSat: 0, fibra: 0, sodio: 2.0, al: [0, 0, 0] },
+  "açúcar cristal":   { kcal: 387, carb: 99.7, acucTot: 99.7, acucAdic: 99.7, prot: 0, gordTot: 0, gordSat: 0, fibra: 0, sodio: 1.0, al: [0, 0, 0] },
+  "açúcar mascavo":   { kcal: 369, carb: 94.5, acucTot: 92.0, acucAdic: 92.0, prot: 0, gordTot: 0, gordSat: 0, fibra: 0, sodio: 25.0, al: [0, 0, 0] },
+  "manteiga com sal": { kcal: 726, carb: 0.1, acucTot: 0.1, acucAdic: 0, prot: 0.4, gordTot: 82.4, gordSat: 51.4, fibra: 0, sodio: 600.0, al: [0, 1, 0] },
+  "manteiga sem sal": { kcal: 726, carb: 0.1, acucTot: 0.1, acucAdic: 0, prot: 0.4, gordTot: 82.4, gordSat: 51.4, fibra: 0, sodio: 5.0, al: [0, 1, 0] },
+  "margarina":        { kcal: 596, carb: 0.2, acucTot: 0, acucAdic: 0, prot: 0.1, gordTot: 67.0, gordSat: 16.5, fibra: 0, sodio: 650.0, al: [0, 1, 0] },
+  "óleo de soja":     { kcal: 880, carb: 0, acucTot: 0, acucAdic: 0, prot: 0, gordTot: 99.5, gordSat: 15.6, fibra: 0, sodio: 0, al: [0, 0, 0] },
+  "ovo inteiro":      { kcal: 143, carb: 1.6, acucTot: 0.7, acucAdic: 0, prot: 13.0, gordTot: 8.9, gordSat: 2.6, fibra: 0, sodio: 76.0, al: [0, 0, 1] },
+  "leite integral":   { kcal: 60, carb: 4.5, acucTot: 4.5, acucAdic: 0, prot: 3.1, gordTot: 3.2, gordSat: 2.0, fibra: 0, sodio: 55.0, al: [0, 1, 0] },
+  "leite em pó integral": { kcal: 497, carb: 39.2, acucTot: 39.2, acucAdic: 0, prot: 25.4, gordTot: 26.9, gordSat: 16.5, fibra: 0, sodio: 370.0, al: [0, 1, 0] },
+  "leite condensado": { kcal: 321, carb: 55.0, acucTot: 54.0, acucAdic: 45.0, prot: 7.7, gordTot: 8.7, gordSat: 5.4, fibra: 0, sodio: 110.0, al: [0, 1, 0] },
+  "polvilho doce":    { kcal: 351, carb: 86.8, acucTot: 0, acucAdic: 0, prot: 0.4, gordTot: 0.1, gordSat: 0, fibra: 0.2, sodio: 2.0, al: [0, 0, 0] },
+  "polvilho azedo":   { kcal: 348, carb: 86.2, acucTot: 0, acucAdic: 0, prot: 0.5, gordTot: 0.1, gordSat: 0, fibra: 0.3, sodio: 3.0, al: [0, 0, 0] },
+  "amido de milho":   { kcal: 381, carb: 91.3, acucTot: 0, acucAdic: 0, prot: 0.3, gordTot: 0.1, gordSat: 0, fibra: 0.5, sodio: 5.0, al: [0, 0, 0] },
+  "cacau em pó":      { kcal: 438, carb: 58.0, acucTot: 1.8, acucAdic: 0, prot: 20.0, gordTot: 14.0, gordSat: 8.1, fibra: 37.0, sodio: 21.0, al: [0, 0, 0] },
+  "coco ralado":      { kcal: 660, carb: 23.7, acucTot: 7.3, acucAdic: 0, prot: 6.9, gordTot: 64.5, gordSat: 57.2, fibra: 16.3, sodio: 37.0, al: [0, 0, 0] },
+  "fermento químico": { kcal: 92, carb: 22.0, acucTot: 0, acucAdic: 0, prot: 0, gordTot: 0, gordSat: 0, fibra: 0, sodio: 9310.0, al: [0, 0, 0] },
+  "fermento biológico seco": { kcal: 325, carb: 41.2, acucTot: 0, acucAdic: 0, prot: 40.4, gordTot: 7.6, gordSat: 1.1, fibra: 26.9, sodio: 51.0, al: [0, 0, 0] },
+  "sal":              { kcal: 0, carb: 0, acucTot: 0, acucAdic: 0, prot: 0, gordTot: 0, gordSat: 0, fibra: 0, sodio: 38758.0, al: [0, 0, 0] },
+  "aveia em flocos":  { kcal: 394, carb: 66.6, acucTot: 1.0, acucAdic: 0, prot: 13.9, gordTot: 8.5, gordSat: 1.7, fibra: 9.1, sodio: 5.0, al: [1, 0, 0] },
+  "nata":             { kcal: 345, carb: 3.0, acucTot: 3.0, acucAdic: 0, prot: 2.0, gordTot: 37.0, gordSat: 23.0, fibra: 0, sodio: 40.0, al: [0, 1, 0] }
+};
+
+// ---------- 200 INGREDIENTES BRASILEIROS (TACO/TBCA, por 100 g) ----------
+// nome;kcal;prot;carb;gord;fibra;sodio;alergenos(trigo,leite,ovo);acucar
+// Tabela não traz açúcar adicionado nem gordura saturada: ficam 0 (ver nota no painel).
+const DADOS_EXTRA = `
+arroz branco cru;358;7.2;78.8;0.3;1.6;1;000
+arroz branco cozido;128;2.5;28.1;0.2;1.6;1;000
+arroz integral cru;360;7.3;77.5;1.9;4.8;5;000
+arroz parboilizado cru;353;7.4;77.9;0.3;1.6;2;000
+arroz arbóreo cru;356;6.8;79.0;0.5;1.4;2;000
+aveia em flocos crua;394;13.9;66.6;8.5;9.1;5;100
+farinha de mandioca torrada;365;1.2;89.2;0.3;6.5;10;000
+farinha de milho amarela;351;7.2;79.1;1.5;5.5;1;000
+fubá de milho cru;353;7.2;78.9;1.9;4.7;1;000
+tapioca goma hidratada;240;0;60;0;0;2;000
+farinha de rosca;371;11.4;75.8;1.5;4.8;510;100
+farinha panko;365;10.5;76.0;1.2;3.0;320;100
+farinha de aveia;380;14.5;65.0;7.5;8.5;4;100
+farinha de amêndoas;571;21.4;21.4;50.0;10.7;1;000
+farinha de coco;412;17.6;58.8;11.8;35.3;59;000
+macarrão de trigo cru;371;10.0;77.9;1.3;2.9;7;100
+macarrão com ovos cru;371;10.3;76.6;2.0;2.3;12;103
+macarrão integral cru;348;12.5;71.0;1.8;8.5;6;100
+massa para lasanha fresca;288;8.5;58.0;2.2;1.8;210;103
+massa folhada crua;395;6.2;42.5;22.4;1.5;420;100
+massa de pastel fresca;295;7.4;56.5;4.1;1.6;540;100
+pão francês;300;8.0;58.6;3.1;2.3;648;100
+pão de forma tradicional;269;8.3;49.9;3.7;2.4;485;100
+pão de forma integral;253;9.4;49.9;3.7;6.9;506;100
+cuscuz de milho cru;356;7.5;78.2;1.4;4.2;2;000
+canjica branca crua;358;7.2;78.1;1.0;5.5;2;000
+milho de pipoca cru;362;9.9;73.8;4.2;13.5;4;000
+quinoa em grãos crua;368;14.1;64.2;6.1;7.0;5;000
+trigo para quibe cru;342;12.3;75.9;1.3;12.5;17;100
+feijão carioca cru;329;20.0;61.2;1.3;18.4;2;000
+feijão carioca cozido;76;4.8;13.6;0.5;8.5;2;000
+feijão preto cru;324;21.3;58.8;1.2;21.8;2;000
+feijão preto cozido;77;4.5;14.0;0.5;8.4;2;000
+feijão fradinho cru;339;20.2;61.2;2.4;23.6;10;000
+feijão branco cru;333;23.4;60.3;0.9;15.2;16;000
+lentilha crua;339;23.2;62.0;0.8;16.9;6;000
+grão-de-bico cru;355;21.2;57.9;5.4;12.4;24;000
+ervilha seca crua;341;24.6;60.4;1.2;25.5;15;000
+ervilha em conserva;74;4.6;13.4;0.4;5.1;380;000
+soja em grãos crua;395;34.0;31.4;17.9;14.2;2;000
+proteína texturizada de soja;336;51.5;30.0;1.2;17.5;15;000
+tofu;64;6.6;2.1;4.0;0.8;12;000
+batata inglesa crua;64;1.8;14.7;0;1.2;4;000
+batata-doce crua;118;1.3;28.2;0.1;2.6;9;000
+batata baroa crua;101;1.0;24.0;0.2;2.1;7;000
+mandioca crua;151;1.1;36.2;0.3;1.9;2;000
+inhame cru;97;2.1;23.2;0.2;1.7;3;000
+cebola branca crua;39;1.7;8.9;0.1;2.2;1;000
+cebola roxa crua;40;1.1;9.3;0.1;1.7;4;000
+alho cru;113;7.0;23.9;0.2;4.3;5;000
+tomate comum cru;15;1.1;3.1;0.2;1.2;1;000
+tomate cereja cru;18;0.9;3.9;0.2;1.2;5;000
+cenoura crua;34;1.3;7.7;0.2;3.2;3;000
+beterraba crua;49;1.9;11.1;0.1;3.4;10;000
+abobrinha italiana crua;19;1.1;4.3;0.1;1.4;1;000
+abóbora cabotiá crua;48;1.4;10.8;0.7;2.5;1;000
+abóbora moranga crua;12;1.0;2.7;0.1;1.7;1;000
+chuchu cru;17;0.7;4.1;0.1;1.3;1;000
+berinjela crua;20;1.2;4.4;0.1;2.9;1;000
+pimentão verde cru;21;1.1;4.9;0.2;2.6;1;000
+pimentão vermelho cru;23;1.0;5.5;0.1;1.6;1;000
+pimentão amarelo cru;28;1.2;6.0;0.4;1.9;1;000
+pepino cru;10;0.9;2.0;0;1.1;1;000
+alface crespa crua;11;1.3;1.7;0.2;1.8;3;000
+alface americana crua;9;0.6;1.7;0.1;1.0;4;000
+rúcula crua;13;1.8;2.2;0.1;1.7;9;000
+agrião cru;17;2.7;2.3;0.2;2.1;7;000
+couve-manteiga crua;27;2.9;4.3;0.5;3.1;6;000
+espinafre cru;16;2.0;2.6;0.2;2.1;19;000
+repolho branco cru;17;0.9;3.9;0.1;1.9;4;000
+repolho roxo cru;31;1.9;7.2;0.1;2.0;4;000
+brócolis cru;25;3.6;4.0;0.3;2.9;3;000
+couve-flor crua;23;1.9;4.5;0.2;2.4;3;000
+vagem crua;25;1.8;5.3;0.2;2.4;1;000
+quiabo cru;30;1.9;6.4;0.3;4.6;1;000
+jiló cru;27;1.4;6.2;0.2;4.8;1;000
+milho verde cru;138;6.6;28.6;0.6;3.9;1;000
+milho verde em conserva;98;3.2;17.1;2.4;4.6;290;000
+palmito pupunha em conserva;29;2.5;5.5;0.5;2.6;510;000
+cogumelo champignon cru;22;3.1;3.3;0.3;1.0;5;000
+azeitona verde em conserva;137;0.9;4.1;13.5;3.8;1530;000
+azeitona preta em conserva;194;1.2;5.5;19.2;3.5;1240;000
+banana prata crua;98;1.3;26.0;0.1;2.0;0;000
+banana nanica crua;92;1.4;23.8;0.1;1.9;0;000
+banana-da-terra crua;128;1.4;33.7;0.2;1.5;1;000
+maçã fuji crua;56;0.3;15.2;0;1.3;1;000
+laranja pera crua;37;1.0;8.9;0.1;0.8;1;000
+limão taiti suco;32;0.9;11.1;0.1;1.2;1;000
+abacaxi pérola cru;48;0.9;12.3;0.1;1.0;1;000
+manga palmer crua;72;0.4;19.4;0.2;1.6;1;000
+mamão papaia cru;40;0.5;10.4;0.1;1.0;2;000
+melancia crua;33;0.9;8.1;0;0.1;0;000
+melão cru;29;0.7;7.5;0;0.3;11;000
+morango cru;30;0.9;6.8;0.3;1.7;1;000
+uva rubi crua;49;0.6;12.7;0.2;0.9;1;000
+abacate cru;96;1.2;6.0;8.4;6.3;0;000
+maracujá polpa crua;68;2.0;12.3;2.1;1.1;2;000
+goiaba vermelha crua;54;1.1;13.0;0.4;6.2;0;000
+coco fresco polpa crua;406;3.7;10.4;42.0;5.4;17;000
+uva-passa seca;299;3.1;79.2;0.5;3.7;11;000
+ameixa seca sem caroço;240;2.2;63.9;0.4;7.1;2;000
+peito de frango cru;119;21.5;0;3.0;0;56;000
+coxa de frango crua;120;17.8;0;4.9;0;83;000
+sobrecoxa de frango crua;162;17.6;0;9.6;0;76;000
+asa de frango crua;213;18.1;0;15.1;0;69;000
+carne bovina patinho cru;133;21.7;0;4.5;0;51;000
+carne bovina acém moído cru;137;19.4;0;5.9;0;56;000
+carne bovina coxão mole cru;169;21.2;0;8.7;0;52;000
+carne bovina alcatra crua;163;21.6;0;7.8;0;53;000
+carne bovina contrafilé cru;157;21.5;0;7.1;0;51;000
+carne bovina filé mignon cru;143;21.6;0;5.6;0;49;000
+picanha com gordura crua;238;18.8;0;17.5;0;52;000
+costela bovina crua;358;16.7;0;31.8;0;58;000
+carne seca charque crua;249;22.7;0;16.8;0;3960;000
+carne suína lombo cru;176;22.6;0;8.8;0;48;000
+carne suína pernil cru;186;20.1;0;11.1;0;56;000
+carne suína bisteca crua;164;21.5;0;8.0;0;58;000
+bacon defumado cru;541;11.6;0;54.5;0;1520;000
+linguiça calabresa crua;328;16.4;1.8;28.2;0;1280;000
+linguiça toscana crua;255;14.5;0.5;21.5;0;890;000
+presunto cozido;94;14.3;2.1;3.1;0;980;000
+peito de peru defumado;96;17.5;1.8;2.0;0;890;000
+salsicha tipo hot dog;235;11.8;4.2;19.0;0;1120;100
+tilápia filé cru;96;20.1;0;1.7;0;52;000
+salmão sem pele cru;170;19.3;0;9.7;0;64;000
+atum sólido em óleo escorrido;166;26.2;0;6.0;0;362;000
+atum sólido ao natural escorrido;118;26.0;0;1.1;0;350;000
+sardinha em óleo escorrida;285;24.1;0;21.0;0;495;000
+bacalhau salgado cru;136;29.0;0;1.3;0;5200;000
+camarão cinza cru;47;10.0;0;0.5;0;210;000
+ovo de galinha inteiro cru;143;13.0;1.6;8.9;0;168;003
+clara de ovo crua;59;13.4;0;0.1;0;180;003
+gema de ovo crua;353;15.9;1.6;30.8;0;60;003
+leite de vaca integral UHT;61;3.2;4.7;3.2;0;48;200
+leite de vaca desnatado UHT;35;3.4;4.9;0.2;0;52;200
+leite em pó desnatado;362;35.0;52.0;0.8;0;480;200
+creme de leite de caixinha;221;2.1;3.8;22.0;0;55;200
+creme de leite fresco;345;2.1;2.8;36.0;0;38;200
+doce de leite pastoso;306;5.5;59.5;6.0;0;125;200;59.5
+iogurte natural integral;51;4.1;1.9;3.0;0;52;200
+iogurte natural desnatado;41;3.8;5.8;0.3;0;59;200
+requeijão cremoso;257;9.6;2.4;23.4;0;558;200
+cream cheese;295;6.2;3.5;28.5;0;340;200
+queijo muçarela;330;22.6;3.0;25.2;0;581;200
+queijo prato;360;22.7;1.9;29.1;0;580;200
+queijo minas frescal;264;17.4;3.2;20.2;0;31;200
+queijo minas padrão;321;21.2;1.0;25.9;0;540;200
+queijo coalho;348;23.5;1.5;27.8;0;620;200
+queijo parmesão ralado;453;35.6;1.7;33.5;0;1844;200
+queijo provolone;351;25.6;2.1;26.6;0;876;200
+queijo gorgonzola;353;21.4;2.3;28.7;0;1146;200
+ricota fresca;140;12.6;3.8;8.1;0;283;200
+azeite de oliva extravirgem;884;0;0;100;0;0;000
+óleo de girassol;884;0;0;100;0;0;000
+óleo de milho;884;0;0;100;0;0;000
+óleo de coco;862;0;0;99.1;0;0;000
+manteiga sem sal;758;0.4;0;86.0;0;4;200
+margarina com sal;723;0;0;81.7;0;690;200
+banha de porco;898;0;0;100;0;0;000
+leite de coco;166;1.0;2.2;17.4;0.8;28;000
+amendoim cru;544;27.2;20.3;43.9;8.0;2;000
+pasta de amendoim integral;588;25.0;20.0;50.0;6.0;17;000
+castanha-do-pará;643;14.5;15.1;63.5;7.9;1;000
+castanha de caju torrada sem sal;570;18.5;29.1;46.3;3.7;12;000
+nozes;620;14.0;18.4;59.4;7.2;1;000
+amêndoa torrada;581;18.6;29.5;47.3;11.6;1;000
+semente de chia;486;16.5;42.1;30.7;34.4;16;000
+semente de linhaça;495;14.1;43.3;32.3;33.5;9;000
+gergelim;584;21.2;21.6;50.4;11.9;3;000
+açúcar demerara;376;0.2;97.3;0;0;10;000;97.3
+açúcar de confeiteiro;389;0;99.8;0;0;2;000;99.8
+mel de abelha;309;0;84.0;0;0;6;000;84.0
+melado de cana;297;0;76.6;0;0;32;000;76.6
+goiabada;272;0.4;74.1;0;3.8;11;000;74.1
+cacau em pó 100% sem açúcar;228;19.6;57.9;13.7;33.2;21;000
+chocolate em pó 50% cacau;378;9.8;72.0;6.8;12.5;45;000
+achocolatado em pó tradicional;401;4.2;89.2;3.3;3.9;113;200
+chocolate ao leite;540;7.2;59.6;30.3;2.2;81;200;59.6
+chocolate meio amargo;475;4.9;62.4;29.9;4.9;16;000
+chocolate amargo 70% cacau;598;7.8;45.9;42.6;10.9;20;000
+chocolate branco;539;5.9;59.2;32.1;0.2;90;200;59.2
+biscoito maisena;443;8.1;75.2;12.0;2.1;352;100
+fermento químico em pó para bolo;90;0.1;24.1;0.4;0.2;10600;000
+fermento biológico seco instantâneo;325;40.4;41.2;7.6;26.9;51;000
+extrato de tomate concentrado;61;2.4;15.0;0.2;2.8;498;000
+molho de tomate tradicional pronto;38;1.4;7.7;0.5;3.1;418;000
+molho shoyu;61;3.3;11.6;0.3;0.4;5024;100
+maionese tradicional;302;0.6;7.9;30.5;0;787;003
+mostarda amarela;66;4.4;5.3;4.0;3.3;1135;000
+ketchup tradicional;101;1.1;25.8;0.1;0.3;907;000
+vinagre de álcool;18;0;0.9;0;0;2;000
+sal refinado iodado;0;0;0;0;0;38758;000
+`;
+(function carregarExtras() {
+  DADOS_EXTRA.trim().split("\n").forEach(linha => {
+    const c = linha.split(";");
+    const chave = c[0].trim().toLowerCase();
+    if (TABELA_INGREDIENTES[chave]) return; // não sobrescreve os já cadastrados
+    const n = i => (+c[i]) || 0;
+    TABELA_INGREDIENTES[chave] = {
+      kcal: n(1), prot: n(2), carb: n(3), gordTot: n(4), fibra: n(5), sodio: n(6),
+      acucTot: n(8), acucAdic: n(8), gordSat: 0,
+      al: [...(c[7] || "000")].map(Number)
+    };
+  });
+})();
+
+function popularDatalist() {
+  const dl = document.getElementById("listaIngredientes");
+  dl.innerHTML = Object.keys(TABELA_INGREDIENTES)
+    .map(nome => `<option value="${nome.charAt(0).toUpperCase() + nome.slice(1)}"></option>`)
+    .join("");
+}
+
+function buscarIngrediente(nomeDigitado) {
+  const chave = (nomeDigitado || "").trim().toLowerCase();
+  if (!chave) return null;
+  if (TABELA_INGREDIENTES[chave]) return TABELA_INGREDIENTES[chave];
+  const encontrada = Object.keys(TABELA_INGREDIENTES).find(k => chave.includes(k) || k.includes(chave));
+  return encontrada ? TABELA_INGREDIENTES[encontrada] : null;
+}
+
+// ---------- RECEITA E PREÇO ----------
+let ingCount = 0;
+
+function addIng(nome = "", usado = "", pago = "", emb = "1000") {
+  ingCount++;
+  const html = `
+  <div class="ing-box ing">
+    <div class="ing-header">
+      <span class="ing-title">Ingrediente #${ingCount}</span>
+      <span class="ing-tag" id="tag-${ingCount}" style="display:none;">✓ Na base nutricional</span>
+      <button type="button" class="btn-del" onclick="removerIng(this)">🗑️ Remover</button>
+    </div>
+    <div class="row" style="margin-bottom: 8px;">
+      <div class="field" style="flex: 2;">
+        <label>Nome (digite ou escolha na lista)</label>
+        <input class="n" autocomplete="off" value="${nome}" placeholder="Ex: Farinha de trigo" oninput="onIngChange(this)" onblur="setTimeout(()=>fecharSugestoes(this),150)">
+      </div>
+      <div class="field">
+        <label>Usado na receita (g ou ml)</label>
+        <input class="q" type="number" min="0" value="${usado}" placeholder="0" oninput="onIngChange(this)">
+      </div>
+    </div>
+    <div class="row" style="margin-bottom: 0;">
+      <div class="field">
+        <label>Quanto pagou (R$)</label>
+        <input class="p" type="number" min="0" step="0.01" value="${pago}" placeholder="0,00" oninput="calcReceita()">
+      </div>
+      <div class="field">
+        <label>Tamanho do pacote (g ou ml)</label>
+        <input class="e" type="number" min="1" value="${emb}" placeholder="1000" oninput="calcReceita()">
+      </div>
+    </div>
+  </div>`;
+  document.getElementById("ingredientes").insertAdjacentHTML("beforeend", html);
+  renumerarIng();
+  sincronizarAlergenosDaReceita();
+  gerarTabelaNutricional();
+}
+
+// remove acento e caixa para comparar
+const semAcento = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+
+function correspondencias(texto) {
+  const q = semAcento(texto);
+  if (!q) return [];
+  const palavras = q.split(/\s+/);
+  return Object.keys(TABELA_INGREDIENTES)
+    .filter(k => { const kn = semAcento(k); return palavras.every(p => kn.includes(p)); })
+    .sort((a, b) => {
+      const A = semAcento(a).startsWith(q) ? 0 : 1, B = semAcento(b).startsWith(q) ? 0 : 1;
+      return A - B || a.length - b.length;
+    })
+    .slice(0, 8);
+}
+
+function mostrarSugestoes(el) {
+  const field = el.parentElement;
+  field.style.position = "relative";
+  fecharSugestoes(el);
+  const lista = correspondencias(el.value);
+  if (!lista.length || document.activeElement !== el) return;
+  const box = document.createElement("div");
+  box.className = "sugg";
+  box.innerHTML = lista.map(k => {
+    const nome = k.charAt(0).toUpperCase() + k.slice(1);
+    return `<div data-k="${k}">${nome}<small>${TABELA_INGREDIENTES[k].kcal} kcal/100 g</small></div>`;
+  }).join("");
+  box.querySelectorAll("div").forEach(d => d.addEventListener("mousedown", e => {
+    e.preventDefault();
+    el.value = d.dataset.k.charAt(0).toUpperCase() + d.dataset.k.slice(1);
+    fecharSugestoes(el);
+    onIngChange(el, true);
+  }));
+  field.appendChild(box);
+}
+
+function fecharSugestoes(el) {
+  const box = el.parentElement.querySelector(".sugg");
+  if (box) box.remove();
+}
+
+function onIngChange(el, escolhido) {
+  const box = el.closest(".ing");
+  const nome = box.querySelector(".n").value;
+  const tag = box.querySelector(".ing-tag");
+  if (tag) tag.style.display = buscarIngrediente(nome) ? "inline-block" : "none";
+  if (!escolhido) mostrarSugestoes(el);
+  calcReceita();
+  sincronizarAlergenosDaReceita();
+  gerarTabelaNutricional();
+}
+
+function removerIng(btn) {
+  btn.closest(".ing").remove();
+  renumerarIng();
+  calcReceita();
+  sincronizarAlergenosDaReceita();
+  gerarTabelaNutricional();
+}
+
+function renumerarIng() {
+  document.querySelectorAll(".ing-title").forEach((el, i) => {
+    el.textContent = `Ingrediente #${i + 1}`;
+  });
+}
+
+popularDatalist();
+addIng("Farinha de trigo", 300, 6.00, 1000);
+addIng("Manteiga com sal", 150, 12.00, 500);
+addIng("Açúcar refinado", 80, 4.50, 1000);
+
+const brl = n => isFinite(n) ? n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) : "R$ 0,00";
+
+function calcReceita() {
+  let custo = 0;
+  let somaGramas = 0;
+  document.querySelectorAll(".ing").forEach(r => {
+    const q = +r.querySelector(".q").value || 0;
+    const p = +r.querySelector(".p").value || 0;
+    const e = +r.querySelector(".e").value || 0;
+    if (q > 0) somaGramas += q;
+    if (e > 0 && q > 0 && p > 0) custo += (p / e) * q;
+  });
+
+  const pesoInput = document.getElementById("sPesoFinal");
+  if (pesoInput && somaGramas > 0 && !pesoInput.dataset.manual) {
+    pesoInput.value = Math.round(somaGramas);
+  }
+
+  const rend = Math.max(1, +document.getElementById("rRend").value || 1);
+  const qtd = rend;
+  const mRaw = Math.min(95, Math.max(0, +document.getElementById("rMarkup").value || 0));
+  const m = mRaw / 100;
+
+  const mult = m >= 1 ? 1 : 1 / (1 - m);
+  const unit = custo / rend;
+  const preco = unit * mult;
+  const totalPedido = preco * qtd;
+  const lucroPedido = (preco - unit) * qtd;
+
+  document.getElementById("rCusto").textContent = brl(custo);
+  document.getElementById("rUnit").textContent = brl(unit);
+  document.getElementById("rPreco").textContent = brl(preco);
+  document.getElementById("rTotal").textContent = brl(totalPedido);
+  document.getElementById("rLucro").textContent = brl(lucroPedido);
+}
+
+["rRend", "rMarkup"].forEach(id => document.getElementById(id).addEventListener("input", calcReceita));
+document.getElementById("sPesoFinal").addEventListener("input", function() {
+  this.dataset.manual = "1";
+  gerarTabelaNutricional();
+});
+
+function sincronizarAlergenosDaReceita() {
+  let temTrigo = false, temLeite = false, temOvo = false;
+  document.querySelectorAll(".ing").forEach(r => {
+    const info = buscarIngrediente(r.querySelector(".n").value);
+    const q = +r.querySelector(".q").value || 0;
+    if (info && q > 0) {
+      if (info.al[0]) temTrigo = true;
+      if (info.al[1]) temLeite = true;
+      if (info.al[2]) temOvo = true;
+    }
+  });
+  document.getElementById("aTrigo").checked = temTrigo;
+  document.getElementById("aLeite").checked = temLeite;
+  document.getElementById("aOvo").checked = temOvo;
+  selos();
+}
+
+function gerarTabelaNutricional() {
+  const nomeReceita = (document.getElementById("rNome").value || "Biscoito").trim();
+  const pesoFinal = Math.max(1, +document.getElementById("sPesoFinal").value || 100);
+
+  let tot = { kcal: 0, carb: 0, acucTot: 0, acucAdic: 0, prot: 0, gordTot: 0, gordSat: 0, fibra: 0, sodio: 0 };
+
+  document.querySelectorAll(".ing").forEach(r => {
+    const info = buscarIngrediente(r.querySelector(".n").value);
+    const q = +r.querySelector(".q").value || 0;
+    if (info && q > 0) {
+      const fator = q / 100;
+      tot.kcal += info.kcal * fator;
+      tot.carb += info.carb * fator;
+      tot.acucTot += info.acucTot * fator;
+      tot.acucAdic += info.acucAdic * fator;
+      tot.prot += info.prot * fator;
+      tot.gordTot += info.gordTot * fator;
+      tot.gordSat += info.gordSat * fator;
+      tot.fibra += info.fibra * fator;
+      tot.sodio += info.sodio * fator;
+    }
+  });
+
+  const por100 = 100 / pesoFinal;
+  const v100 = {
+    kcal: tot.kcal * por100,
+    carb: tot.carb * por100,
+    acucTot: tot.acucTot * por100,
+    acucAdic: tot.acucAdic * por100,
+    prot: tot.prot * por100,
+    gordTot: tot.gordTot * por100,
+    gordSat: tot.gordSat * por100,
+    fibra: tot.fibra * por100,
+    sodio: tot.sodio * por100
+  };
+
+  document.getElementById("sAcu").value = v100.acucAdic.toFixed(1);
+  document.getElementById("sSat").value = v100.gordSat.toFixed(1);
+  document.getElementById("sSod").value = v100.sodio.toFixed(1);
+  selos();
+
+  const fmt1 = n => n.toFixed(1).replace(".", ",");
+  const fmt0 = n => Math.round(n).toString();
+
+  document.getElementById("tabelaNutriGerada").innerHTML = `
+    <div class="nutri-wrap">
+      <div class="nutri-top">
+        <strong>Informação Nutricional — ${nomeReceita}</strong>
+        <span>Base de cálculo: 100 g do produto (peso total considerado: ${fmt0(pesoFinal)} g)</span>
+      </div>
+      <table class="nutri-table">
+        <thead>
+          <tr>
+            <th>Nutriente</th>
+            <th>Por 100 g</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="main-row"><td>Valor energético (kcal)</td><td>${fmt0(v100.kcal)} kcal</td></tr>
+          <tr class="main-row"><td>Carboidratos (g)</td><td>${fmt1(v100.carb)} g</td></tr>
+          <tr class="sub-row"><td>Açúcares totais (g)</td><td>${fmt1(v100.acucTot)} g</td></tr>
+          <tr class="sub-row"><td>Açúcares adicionados (g)</td><td>${fmt1(v100.acucAdic)} g</td></tr>
+          <tr class="main-row"><td>Proteínas (g)</td><td>${fmt1(v100.prot)} g</td></tr>
+          <tr class="main-row"><td>Gorduras totais (g)</td><td>${fmt1(v100.gordTot)} g</td></tr>
+          <tr class="sub-row"><td>Gorduras saturadas (g)</td><td>${fmt1(v100.gordSat)} g</td></tr>
+          <tr class="main-row"><td>Fibra alimentar (g)</td><td>${fmt1(v100.fibra)} g</td></tr>
+          <tr class="main-row"><td>Sódio (mg)</td><td>${fmt1(v100.sodio)} mg</td></tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+// ---------- FERMENTAÇÃO ----------
+function fermUI() {
+  const sim = document.getElementById("fUsa").value === "sim";
+  document.getElementById("fermBox").style.display = sim ? "block" : "none";
+  document.getElementById("fSemFerm").style.display = sim ? "none" : "block";
+  calcFerm();
+}
+
+function calcFerm() {
+  if (document.getElementById("fUsa").value !== "sim") return;
+  const modo = document.getElementById("fModo").value;
+  const atr = modo === "masseira" ? 8 : 2;
+  const amb = 25;
+  const ferm = +document.getElementById("fFerm").value || 0;
+  const agua = 24;
+  const far = 25;
+
+  if (ferm <= 0) {
+    document.getElementById("fTempo").textContent = "Informe o fermento";
+    return;
+  }
+
+  const massa = (agua + amb + far + atr) / 3;
+  const ef = 0.6 * massa + 0.4 * amb;
+  const tempo = 3 * Math.pow(12 / ferm, 0.85) * Math.pow(2, (25 - ef) / 10);
+  const h = Math.floor(tempo);
+  const min = Math.round((tempo - h) * 60);
+
+  document.getElementById("fTempo").textContent = `${h} h e ${min} min`;
+}
+
+// ---------- CONVERSOR ----------
+const GR = {
+  agua:     { colher_sopa: 15, colher_cha: 5, xicara: 240, ml: 1,    g: 1, oz: 28.35 },
+  farinha:  { colher_sopa: 8,  colher_cha: 3, xicara: 120, ml: 0.55, g: 1, oz: 28.35 },
+  acucar:   { colher_sopa: 12, colher_cha: 4, xicara: 200, ml: 0.85, g: 1, oz: 28.35 },
+  manteiga: { colher_sopa: 14, colher_cha: 5, xicara: 200, ml: 0.9,  g: 1, oz: 28.35 },
+  oleo:     { colher_sopa: 13, colher_cha: 4, xicara: 200, ml: 0.92, g: 1, oz: 28.35 }
+};
+
+function conv() {
+  const q = Math.max(0, +document.getElementById("cQtd").value || 0);
+  const de = document.getElementById("cDe").value;
+  const item = document.getElementById("cItem").value;
+  const g = q * GR[item][de];
+  document.getElementById("cRes").textContent = `${g.toFixed(0)} g  (${(g / 1000).toFixed(2)} kg)`;
+}
+conv();
+
+// ---------- SELOS E ALÉRGENOS ----------
+function selos() {
+  const acu = +document.getElementById("sAcu").value || 0;
+  const sat = +document.getElementById("sSat").value || 0;
+  const sod = +document.getElementById("sSod").value || 0;
+  let h = "";
+  if (acu >= 15) h += `<span class="selo">🔍 ALTO EM AÇÚCAR ADICIONADO</span>`;
+  if (sat >= 6)  h += `<span class="selo">🔍 ALTO EM GORDURA SATURADA</span>`;
+  if (sod >= 300) h += `<span class="selo">🔍 ALTO EM SÓDIO</span>`;
+
+  document.getElementById("selosOut").innerHTML = h || `<div class="note" style="margin:0; color: var(--green); font-weight: 700;">✅ Ótimo! Nenhum selo de alerta necessário.</div>`;
+
+  const al = [];
+  if (document.getElementById("aTrigo").checked) al.push("ALÉRGICOS: CONTÉM DERIVADOS DE TRIGO. CONTÉM GLÚTEN.");
+  if (document.getElementById("aLeite").checked) al.push("ALÉRGICOS: CONTÉM DERIVADOS DE LEITE.");
+  if (document.getElementById("aOvo").checked) al.push("ALÉRGICOS: CONTÉM OVO.");
+
+  const alergBox = document.getElementById("alergOut");
+  if (al.length > 0) {
+    alergBox.style.display = "block";
+    alergBox.innerHTML = al.map(x => `<div style="margin-bottom:4px;">⚠️ ${x}</div>`).join("");
+  } else {
+    alergBox.style.display = "none";
+  }
+}
+
+// ---------- NAVEGAÇÃO DAS ABAS ----------
+document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === b));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === b.dataset.t));
+}));
+
+calcReceita();
+gerarTabelaNutricional();
+fermUI();
+</script>
+</body>
+</html>
